@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CoachPro Afrique</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff7fb;color:#302331;font-family:Arial,sans-serif}
+header{background:#d94d91;color:white;padding:25px 20px;border-radius:0 0 25px 25px}
+header h1{margin:0;font-size:27px}
+main{padding:20px;max-width:650px;margin:auto}
+.card{background:white;padding:18px;margin:15px 0;border-radius:18px;box-shadow:0 3px 15px #e9dce4}
+h2{color:#c83f83;font-size:21px}
+input,select,button{width:100%;padding:14px;margin:7px 0;border-radius:10px;font-size:16px}
+input,select{border:1px solid #ddd}
+button{background:#d94d91;color:white;border:0;font-weight:bold}
+.item{background:#fff0f7;padding:12px;border-radius:10px;margin:10px 0}
+.price{font-size:23px;font-weight:bold;color:#c83f83}
+footer{text-align:center;padding:25px;color:#777}
+</style>
+</head>
+<body>
+<header>
+<h1>🌸 CoachPro Afrique</h1>
+<p>Réserve, organise et développe ton activité de coaching.</p>
+</header>
+<main>
+<div class="card">
+<h2>Bienvenue !</h2>
+<p>La plateforme qui facilite la vie des coachs et de leurs clients en Afrique.</p>
+<button onclick="document.getElementById('reservation').scrollIntoView()">Réserver un coach</button>
+</div>
+<div class="card" id="reservation">
+<h2>📅 Nouvelle réservation</h2>
+<form id="booking">
+<input id="client" placeholder="Nom du client" required>
+<input id="coach" placeholder="Nom du coach" required>
+<input id="date" type="date" required>
+<input id="time" type="time" required>
+<select id="service">
+<option>Coaching individuel</option>
+<option>Coaching sportif</option>
+<option>Coaching professionnel</option>
+<option>Coaching personnel</option>
+</select>
+<button type="submit">Enregistrer la réservation</button>
+</form>
+</div>
+<div class="card">
+<h2>📋 Mon agenda</h2>
+<div id="appointments">Aucune réservation pour le moment.</div>
+</div>
+<div class="card">
+<h2>💎 Nos abonnements</h2>
+<div class="item">
+<h3>Gratuit</h3>
+<p class="price">0 FCFA</p>
+<p>Pour commencer et découvrir la plateforme.</p>
+</div>
+<div class="item">
+<h3>Pro</h3>
+<p class="price">5 000 FCFA / mois</p>
+<p>Pour développer son activité de coaching.</p>
+</div>
+<div class="item">
+<h3>Premium</h3>
+<p class="price">10 000 FCFA / mois</p>
+<p>Pour les coachs qui veulent plus de fonctionnalités.</p>
+</div>
+<p>Les abonnements payants seront activés après configuration du paiement.</p>
+</div>
+</main>
+<footer>© 2026 CoachPro Afrique ❤️</footer>
+<script>
+let bookings=JSON.parse(localStorage.getItem('coachBookings')||'[]');
+function display(){
+const area=document.getElementById('appointments');
+area.innerHTML='';
+if(!bookings.length){area.textContent='Aucune réservation pour le moment.';return;}
+bookings.forEach((b,i)=>{
+const div=document.createElement('div');
+div.className='item';
+const p=document.createElement('p');
+p.textContent=b.client+' — '+b.coach+' — '+b.service+' — '+b.date+' à '+b.time;
+const del=document.createElement('button');
+del.textContent='Supprimer';
+del.onclick=()=>{bookings.splice(i,1);save();};
+div.append(p,del);area.append(div);
+});
+}
+function save(){
+localStorage.setItem('coachBookings',JSON.stringify(bookings));
+display();
+}
+document.getElementById('booking').addEventListener('submit',e=>{
+e.preventDefault();
+bookings.push({
+client:document.getElementById('client').value,
+coach:document.getElementById('coach').value,
+date:document.getElementById('date').value,
+time:document.getElementById('time').value,
+service:document.getElementById('service').value
+});
+save();
+e.target.reset();
+alert('Réservation enregistrée !');
+});
+display();
+</script>
+</body>
+</html>
